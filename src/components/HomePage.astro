@@ -1,0 +1,147 @@
+---
+import { getCopy, type Locale } from "../data/copy";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const title = locale === "ja"
+  ? "ChipTuner — ひらめきを、8ステップで。"
+  : "ChipTuner — Make tiny tracks. Catch big ideas.";
+const description = t.hero.body;
+---
+
+<BaseLayout locale={locale} title={title} description={description} path={`/${locale}/`}>
+  <a class="skip-link" href="#main">{t.skip}</a>
+  <SiteHeader locale={locale} />
+
+  <main id="main">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 id="hero-title">{t.hero.title}</h1>
+        <p class="hero-lede">{t.hero.body}</p>
+
+        <div class="store-row" id="app-store">
+          <div class="app-store-badge" role="note" aria-label={`${t.hero.storeOverline} ${t.hero.storeName}`}>
+            <span class="apple-mark" aria-hidden="true">●</span>
+            <span>
+              <small>{t.hero.storeOverline}</small>
+              <strong>{t.hero.storeName}</strong>
+            </span>
+          </div>
+          <p>{t.hero.storeNote}</p>
+        </div>
+
+        <ul class="chip-list" aria-label="Highlights">
+          {t.hero.chips.map((chip) => <li>{chip}</li>)}
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-label={t.hero.imageAlt}>
+        <div class="pixel-spark pixel-spark--one" aria-hidden="true"></div>
+        <div class="pixel-spark pixel-spark--two" aria-hidden="true"></div>
+        <div class="phone phone--hero">
+          <div class="phone-speaker" aria-hidden="true"></div>
+          <img src="/screens/note-editor.png" width="943" height="2048" alt={t.hero.imageAlt} fetchpriority="high" />
+        </div>
+        <div class="step-strip" aria-hidden="true">
+          <span class="is-on"></span><span class="is-on"></span><span></span><span></span>
+          <span class="is-on"></span><span></span><span class="is-on"></span><span class="is-on"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section-shell section-block" id="features" aria-labelledby="features-title">
+      <div class="section-heading">
+        <p class="eyebrow">{t.features.eyebrow}</p>
+        <h2 id="features-title">{t.features.title}</h2>
+      </div>
+
+      <div class="feature-grid">
+        {t.features.items.map((item) => (
+          <article class="pixel-card feature-card">
+            <span class="feature-number" aria-hidden="true">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="screens section-block" id="screens" aria-labelledby="screens-title">
+      <div class="section-shell section-heading section-heading--screens">
+        <p class="eyebrow">{t.screens.eyebrow}</p>
+        <h2 id="screens-title">{t.screens.title}</h2>
+      </div>
+
+      <div class="screen-gallery section-shell">
+        {t.screens.items.map((item, index) => (
+          <figure class:list={["screen-card", { "screen-card--featured": index === 2 }]}>
+            <div class="phone phone--gallery">
+              <div class="phone-speaker" aria-hidden="true"></div>
+              <img src={item.image} width="943" height="2048" alt={item.alt} loading={index === 0 ? "eager" : "lazy"} />
+            </div>
+            <figcaption>
+              <span aria-hidden="true">0{index + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="concept section-shell section-block" id="concept" aria-labelledby="concept-title">
+      <div class="concept-copy">
+        <p class="eyebrow">{t.concept.eyebrow}</p>
+        <h2 id="concept-title">{t.concept.title}</h2>
+        <p>{t.concept.body}</p>
+        <strong class="concept-bridge">{t.concept.bridge}</strong>
+      </div>
+
+      <div class="moment-console" aria-label={t.concept.eyebrow}>
+        <div class="console-screen">
+          <div class="moving-note" aria-hidden="true">♪</div>
+          <div class="city-line" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <ol>
+            {t.concept.moments.map((moment, index) => (
+              <li><span>0{index + 1}</span>{moment}</li>
+            ))}
+          </ol>
+        </div>
+        <div class="console-controls" aria-hidden="true">
+          <span class="dpad">+</span>
+          <span class="console-logo">CHIPTUNER</span>
+          <span class="round-button"></span>
+          <span class="round-button"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section-shell section-block" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <p class="eyebrow">{t.faq.eyebrow}</p>
+        <h2 id="faq-title">{t.faq.title}</h2>
+      </div>
+
+      <div class="faq-list">
+        {t.faq.items.map((item, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary><span>{item.question}</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>

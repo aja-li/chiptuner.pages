@@ -1,0 +1,21 @@
+---
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0;url=/en/" />
+    <title>ChipTuner</title>
+    <script is:inline>
+      const saved = localStorage.getItem("chiptuner-locale");
+      const browserPrefersJapanese = navigator.languages?.some((language) => language.toLowerCase().startsWith("ja"));
+      const locale = saved === "ja" || (saved !== "en" && browserPrefersJapanese) ? "ja" : "en";
+      window.location.replace(`/${locale}/`);
+    </script>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> / <a href="/ja/">日本語</a></p>
+  </body>
+</html>

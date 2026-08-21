@@ -1,0 +1,32 @@
+---
+import { getCopy, type Locale } from "../data/copy";
+import LanguageSwitch from "./LanguageSwitch.astro";
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+  page?: "home" | "privacy" | "support";
+}
+
+const { locale, compact = false, page = "home" } = Astro.props;
+const t = getCopy(locale);
+const home = `/${locale}/`;
+---
+
+<header class:list={["site-header", { "site-header--compact": compact }]}>
+  <a class="brand" href={home} aria-label="ChipTuner home">
+    <img src="/logo.svg" width="40" height="40" alt="" />
+    <span>CHIPTUNER</span>
+  </a>
+
+  {!compact && (
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href={`${home}#features`}>{t.nav.features}</a>
+      <a href={`${home}#screens`}>{t.nav.screens}</a>
+      <a href={`${home}#concept`}>{t.nav.concept}</a>
+      <a href={`${home}#faq`}>{t.nav.faq}</a>
+    </nav>
+  )}
+
+  <LanguageSwitch locale={locale} page={page} />
+</header>

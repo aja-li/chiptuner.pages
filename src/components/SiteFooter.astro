@@ -1,0 +1,28 @@
+---
+import { getCopy, type Locale } from "../data/copy";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale).footer;
+---
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <img src="/logo.svg" width="52" height="52" alt="" />
+    <div>
+      <strong>CHIPTUNER</strong>
+      <span>{t.description}</span>
+    </div>
+  </div>
+
+  <nav aria-label="Footer navigation">
+    <a href={`/${locale}/privacy/`}>{t.privacy}</a>
+    <a href={`/${locale}/support/`}>{t.support}</a>
+    <a href="#app-store">{t.appStore} · {t.status}</a>
+  </nav>
+
+  <small>{t.copyright}</small>
+</footer>

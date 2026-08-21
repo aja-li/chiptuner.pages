@@ -1,0 +1,37 @@
+---
+import type { Locale } from "../data/copy";
+
+interface Props {
+  locale: Locale;
+  page?: "home" | "privacy" | "support";
+}
+
+const { locale, page = "home" } = Astro.props;
+const suffix = page === "home" ? "/" : `/${page}/`;
+---
+
+<nav class="language-switch" aria-label="Language">
+  <a
+    href={`/en${suffix}`}
+    lang="en"
+    hreflang="en"
+    aria-current={locale === "en" ? "page" : undefined}
+    data-locale-link="en"
+  >EN</a>
+  <span aria-hidden="true">/</span>
+  <a
+    href={`/ja${suffix}`}
+    lang="ja"
+    hreflang="ja"
+    aria-current={locale === "ja" ? "page" : undefined}
+    data-locale-link="ja"
+  >日本語</a>
+</nav>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("[data-locale-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      localStorage.setItem("chiptuner-locale", link.dataset.localeLink ?? "en");
+    });
+  });
+</script>

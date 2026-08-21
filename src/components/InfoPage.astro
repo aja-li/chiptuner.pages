@@ -1,0 +1,92 @@
+---
+import type { Locale } from "../data/copy";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+
+interface Props {
+  locale: Locale;
+  kind: "privacy" | "support";
+}
+
+const { locale, kind } = Astro.props;
+const isJapanese = locale === "ja";
+
+const privacy = isJapanese ? {
+  title: "プライバシーポリシー",
+  description: "ChipTunerのプライバシーポリシー",
+  updated: "最終更新日：2026年8月21日",
+  intro: "ChipTunerは、曲作りに集中できるシンプルなアプリです。アカウント登録はなく、アプリから個人情報を収集・送信する機能はありません。",
+  sections: [
+    ["収集する情報", "ChipTunerは、氏名、メールアドレス、位置情報、連絡先、広告識別子などの個人情報を収集しません。第三者の広告SDKや解析SDKも使用していません。"],
+    ["曲のデータ", "作成した曲、設定、保存バージョンは端末内のアプリ領域に保存されます。ChipTunerが独自のサーバーへ曲をアップロードすることはありません。"],
+    ["書き出しと共有", "WAV、M4A、MIDIを書き出して共有する場合、選択した保存先や共有先にはAppleおよび各サービスのプライバシーポリシーが適用されます。"],
+    ["App Store", "ダウンロード、レビュー、クラッシュ診断など、Appleが処理する情報についてはAppleのプライバシーポリシーが適用されます。"],
+    ["変更", "機能の追加などにより内容を変更する場合、このページの最終更新日と本文を更新します。"],
+  ],
+} : {
+  title: "Privacy Policy",
+  description: "ChipTuner privacy policy",
+  updated: "Last updated: August 21, 2026",
+  intro: "ChipTuner is a focused music-making app. It requires no account and includes no feature that collects or sends your personal information from the app.",
+  sections: [
+    ["Information we collect", "ChipTuner does not collect names, email addresses, location data, contacts, advertising identifiers, or other personal information. It does not include third-party advertising or analytics SDKs."],
+    ["Your song data", "Songs, settings, and saved versions are stored inside the app’s local area on your device. ChipTuner does not upload your music to a server operated by us."],
+    ["Exporting and sharing", "When you export or share WAV, M4A, or MIDI files, the privacy policies of Apple and the destination service you choose apply to that transfer."],
+    ["App Store services", "Apple’s privacy policy applies to information Apple processes for downloads, reviews, crash diagnostics, and other App Store services."],
+    ["Changes", "If future features change how data is handled, this page and its last-updated date will be revised."],
+  ],
+};
+
+const support = isJapanese ? {
+  title: "サポート",
+  description: "ChipTunerの使い方とトラブルシューティング",
+  updated: "ChipTuner 1.0",
+  intro: "困ったときは、まず以下の項目をご確認ください。アプリ内のTutorialでは、4小節の曲を作りながら基本操作を確認できます。",
+  sections: [
+    ["音が鳴らない", "端末の音量と出力先を確認し、Bar Editorでパッドをタップしてください。再生中の場合は一度停止してから、もう一度再生します。"],
+    ["曲はどこに保存されますか？", "編集内容と4つの保存スロットは端末内に保存されます。アプリを削除するとデータも失われる場合があるため、大切な曲は定期的に書き出してください。"],
+    ["曲を書き出したい", "Track ListのEXPORTからWAV、M4A、MIDIを選び、その後にSAVEまたはSHAREを選択します。"],
+    ["対応端末", "ChipTunerはiPhoneとiPadの縦画面に対応しています。"],
+    ["お問い合わせ", "App Store公開時に、正式なサポート窓口をこのページへ掲載します。"],
+  ],
+} : {
+  title: "Support",
+  description: "ChipTuner help and troubleshooting",
+  updated: "ChipTuner 1.0",
+  intro: "If something feels off, start with the steps below. The in-app Tutorial also teaches every core control while you build a complete four-bar song.",
+  sections: [
+    ["I can’t hear any sound", "Check your device volume and audio output, then tap a pad in the Bar Editor. If playback is running, stop it once and press Play again."],
+    ["Where are my songs saved?", "Edits and the four version slots are stored on your device. Removing the app may also remove that data, so regularly export any song you want to keep elsewhere."],
+    ["How do I export a song?", "Choose EXPORT in the Track List, select WAV, M4A, or MIDI, then choose SAVE or SHARE."],
+    ["Supported devices", "ChipTuner supports portrait mode on iPhone and iPad."],
+    ["Contact", "An official support contact will be added here when ChipTuner launches on the App Store."],
+  ],
+};
+
+const content = kind === "privacy" ? privacy : support;
+---
+
+<BaseLayout locale={locale} title={`${content.title} — ChipTuner`} description={content.description} path={`/${locale}/${kind}/`}>
+  <SiteHeader locale={locale} compact page={kind} />
+  <main class="info-page section-shell">
+    <a class="pixel-back" href={`/${locale}/`}>[{isJapanese ? "戻る" : "BACK"}]</a>
+    <header>
+      <p class="eyebrow">CHIPTUNER</p>
+      <h1>{content.title}</h1>
+      <p class="info-updated">{content.updated}</p>
+      <p class="info-intro">{content.intro}</p>
+    </header>
+
+    <div class="info-sections">
+      {content.sections.map(([heading, body], index) => (
+        <section class="pixel-card">
+          <span aria-hidden="true">0{index + 1}</span>
+          <h2>{heading}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+    </div>
+  </main>
+  <SiteFooter locale={locale} />
+</BaseLayout>
