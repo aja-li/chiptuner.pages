@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/prepare-sites.mjs",
+    "build": "astro build",
+    "build:chatgpt-sites": "astro build && node scripts/prepare-sites.mjs",
     "check": "astro check",
     "preview": "astro preview",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name chiptuner"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name chiptuner --branch main"
   },
   "dependencies": {
     "astro": "^7.2.4"
